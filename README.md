@@ -128,6 +128,8 @@ Only on your computer:
 
 Inside it, `gavia.db` holds the results, `images/` holds your original photos exactly as you opened them, and `thumbs/` holds small previews. You can delete a single check or clear everything from the History screen.
 
+There's also a `tests/` folder of sample photos and recordings to try each feature on: loons, the four invasive plants, and a loon call, plus a few with nothing to find. Its `README.txt` says what each one should show. Gavia puts it there once; delete it and it stays deleted.
+
 To keep them somewhere else, such as an external drive, open **Settings → Storage location → Change…**. Gavia moves your history to the new folder.
 
 </details>

@@ -273,6 +273,8 @@ pub struct Library {
     pub bundled_models: PathBuf,
     /// The loon call model's `.onnx`, with its `.json` beside it.
     pub call_model: PathBuf,
+    /// Sample photos and recordings, copied into `tests/` in storage once.
+    pub bundled_tests: PathBuf,
     pub default_data_dir: PathBuf,
     /// Set when `GAVIA_DATA_DIR` overrides the storage location.
     pub env_data_dir: Option<PathBuf>,
@@ -329,14 +331,16 @@ impl Service {
     /// The app's Service: reads `settings.json`, then opens history where it
     /// says (or where `GAVIA_DATA_DIR` says, which wins).
     pub fn open(library: Library, config: Config) -> Result<Self, String> {
-        let settings = Settings::load(&library.settings_file);
+        let mut settings = Settings::load(&library.settings_file);
         let data_dir = library
             .env_data_dir
             .clone()
             .or_else(|| settings.data_dir.clone())
             .unwrap_or_else(|| library.default_data_dir.clone());
         log::info!("data directory: {}", data_dir.display());
-        let mut service = Self::new(storage::open(&data_dir)?, config);
+        let repository = storage::open(&data_dir)?;
+        install_test_files(&library, &mut settings, &data_dir);
+        let mut service = Self::new(repository, config);
         service.library = Some(library);
         *service
             .settings
@@ -910,6 +914,34 @@ impl Service {
 
 /// Whether two paths name the same folder, tolerating trailing slashes and
 /// symlinks (on macOS, /tmp is /private/tmp).
+/// Put the bundled test files in the storage location, once per set: someone
+/// who deletes them doesn't get them back, but a newer set
+/// ([`storage::TEST_FILES_VERSION`]) still arrives. A failure is logged and
+/// tried again at the next launch; it never stops the app from starting.
+///
+/// A `GAVIA_DATA_DIR` location gets the files but no note: the note is for
+/// the history the app normally opens, which hasn't had them yet.
+fn install_test_files(library: &Library, settings: &mut Settings, data_dir: &Path) {
+    let from_env = library.env_data_dir.is_some();
+    if !from_env && settings.test_files >= Some(storage::TEST_FILES_VERSION) {
+        return;
+    }
+    if let Err(e) = storage::install_test_files(&library.bundled_tests, data_dir) {
+        log::warn!(
+            "could not put test files in {}: {e}",
+            data_dir.join(storage::TEST_FILES_DIR).display()
+        );
+        return;
+    }
+    if from_env {
+        return;
+    }
+    settings.test_files = Some(storage::TEST_FILES_VERSION);
+    if let Err(e) = settings.save(&library.settings_file) {
+        log::warn!("could not note the test files in settings: {e}");
+    }
+}
+
 fn same_path(a: &Path, b: &Path) -> bool {
     let resolve = |p: &Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.components().collect());
     resolve(a) == resolve(b)

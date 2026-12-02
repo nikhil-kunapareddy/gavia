@@ -44,7 +44,8 @@
     ],
     "resources": {
       "resources/models/": "models/",
-      "resources/calls/": "calls/"
+      "resources/calls/": "calls/",
+      "resources/tests/": "tests/"
     },
     "category": "Utility",
     "shortDescription": "Find loons in field photographs, offline.",
