@@ -35,6 +35,9 @@ pub const MODELS_RESOURCE: &str = "models";
 /// a photo model.
 pub const CALL_MODEL_RESOURCE: &str = "calls/looncall_v1.onnx";
 
+/// Sample photos and recordings, copied into the storage location's `tests/`.
+pub const TEST_FILES_RESOURCE: &str = "tests";
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -79,6 +82,9 @@ pub fn run() {
                 call_model: app
                     .path()
                     .resolve(CALL_MODEL_RESOURCE, BaseDirectory::Resource)?,
+                bundled_tests: app
+                    .path()
+                    .resolve(TEST_FILES_RESOURCE, BaseDirectory::Resource)?,
                 default_data_dir: storage::adopt_legacy_library(
                     &platform::default_data_dir(),
                     platform::legacy_data_dir().as_deref(),

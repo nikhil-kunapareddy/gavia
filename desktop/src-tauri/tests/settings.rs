@@ -38,6 +38,7 @@ fn library(root: &Path) -> Library {
         settings_file: root.join("config/settings.json"),
         bundled_models: Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/models"),
         call_model: Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/calls/looncall_v1.onnx"),
+        bundled_tests: Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/tests"),
         default_data_dir: root.join("default"),
         env_data_dir: None,
     }
@@ -340,4 +341,68 @@ fn a_missing_call_model_leaves_listening_unavailable() {
         .detect_calls(&request, &audio_fixture("loon.mp3"))
         .unwrap_err();
     assert_eq!(error.code, "MODEL_UNAVAILABLE");
+}
+
+#[test]
+fn test_files_arrive_once_and_a_deleted_folder_stays_deleted() {
+    let f = Fixture::new();
+    let tests = f.default_dir().join("tests");
+    for file in ["README.txt", "loons", "plants", "calls"] {
+        assert!(tests.join(file).exists(), "{file} is installed");
+    }
+    let settings = std::fs::read_to_string(f.root.join("config/settings.json")).unwrap();
+    assert!(settings.contains(r#""testFiles": 1"#), "{settings}");
+
+    std::fs::remove_dir_all(&tests).unwrap();
+    open(&f.root);
+    assert!(!tests.exists(), "a deleted folder doesn't come back");
+}
+
+#[test]
+fn a_newer_set_of_test_files_fills_in_what_is_missing() {
+    let f = Fixture::new();
+    let tests = f.default_dir().join("tests");
+    std::fs::remove_file(tests.join("calls/loon_calls.mp3")).unwrap();
+    std::fs::write(tests.join("README.txt"), "my notes").unwrap();
+    std::fs::write(f.root.join("config/settings.json"), r#"{"testFiles":0}"#).unwrap();
+
+    open(&f.root);
+    assert!(tests.join("calls/loon_calls.mp3").exists());
+    assert_eq!(
+        std::fs::read_to_string(tests.join("README.txt")).unwrap(),
+        "my notes"
+    );
+}
+
+#[test]
+fn test_files_move_with_the_history() {
+    let f = Fixture::new();
+    let target = f.root.join("elsewhere");
+    f.service.set_data_dir(Some(target.clone())).unwrap();
+    assert!(target.join("tests/loons/drone_two_loons.jpg").exists());
+    assert!(!f.default_dir().join("tests").exists());
+}
+
+#[test]
+fn missing_test_files_never_stop_the_app() {
+    let root = tempfile::tempdir().unwrap();
+    let mut library = library(root.path());
+    library.bundled_tests = root.path().join("nowhere");
+    let service = Service::open(library, Config::default()).unwrap();
+    assert_eq!(service.settings().unwrap().saved_checks, 0);
+    // Not noted as installed, so the next launch tries again.
+    assert!(!root.path().join("config/settings.json").exists());
+}
+
+#[test]
+fn a_location_from_the_environment_gets_test_files_without_noting_them() {
+    let root = tempfile::tempdir().unwrap();
+    let mut lib = library(root.path());
+    lib.env_data_dir = Some(root.path().join("from-env"));
+    Service::open(lib, Config::default()).unwrap();
+    assert!(root.path().join("from-env/tests/README.txt").exists());
+    // The usual history still gets them the next time the app opens it.
+    assert!(!root.path().join("config/settings.json").exists());
+    open(root.path());
+    assert!(root.path().join("default/tests/README.txt").exists());
 }

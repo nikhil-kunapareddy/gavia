@@ -15,6 +15,9 @@ pub struct Settings {
     pub data_dir: Option<PathBuf>,
     /// The chosen model's id (its file stem). `None` means the bundled default.
     pub model: Option<String>,
+    /// Which set of test files was last put in the storage location
+    /// ([`crate::storage::TEST_FILES_VERSION`]). `None` means none yet.
+    pub test_files: Option<u32>,
 }
 
 impl Settings {
@@ -57,6 +60,7 @@ mod tests {
         let settings = Settings {
             data_dir: Some("/tmp/x".into()),
             model: Some("loon_v2".into()),
+            test_files: Some(1),
         };
         settings.save(&path).unwrap();
         assert_eq!(Settings::load(&path), settings);

@@ -1,7 +1,9 @@
 //! Saved history: SQLite for metadata, files on disk for images.
 //!
 //! Originals are kept byte-for-byte in `images/`, WebP thumbnails in `thumbs/`
-//! and metadata in `gavia.db`, all under [`crate::platform::data_dir`].
+//! and metadata in `gavia.db`, all under [`crate::platform::data_dir`]. The
+//! same folder holds `tests/`, sample files to try the app on, copied from
+//! the bundle once (see [`install_test_files`]).
 
 pub mod db;
 pub mod images;
@@ -24,7 +26,36 @@ pub fn open(root: &Path) -> Result<Repository, String> {
 }
 
 /// What Gavia keeps in a storage location, and so what a move carries along.
-const LIBRARY_ENTRIES: [&str; 4] = ["gavia.db", "images", "thumbs", "models"];
+const LIBRARY_ENTRIES: [&str; 5] = ["gavia.db", "images", "thumbs", "models", TEST_FILES_DIR];
+
+/// The folder of sample photos and recordings in a storage location.
+pub const TEST_FILES_DIR: &str = "tests";
+
+/// Which set of test files the app bundles. Raise it when the set changes,
+/// so the new files reach people who already have the old ones.
+pub const TEST_FILES_VERSION: u32 = 1;
+
+/// Copy the bundled test files into `root/tests`, skipping any already there.
+///
+/// Never overwrites: a file the reviewer changed is theirs, and a set that
+/// was half copied (a full disk, say) is finished by the next call.
+pub fn install_test_files(bundled: &Path, root: &Path) -> std::io::Result<()> {
+    copy_missing(bundled, &root.join(TEST_FILES_DIR))
+}
+
+fn copy_missing(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for entry in std::fs::read_dir(from)? {
+        let entry = entry?;
+        let target = to.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_missing(&entry.path(), &target)?;
+        } else if !target.exists() {
+            std::fs::copy(entry.path(), target)?;
+        }
+    }
+    Ok(())
+}
 
 /// Where history ends up when the user picks `folder` as its new home.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -245,6 +276,45 @@ mod tests {
         assert!(!from.path().join("gavia.db").exists());
         assert!(!from.path().join("images").exists());
         assert!(from.path().join("keep.txt").exists());
+    }
+
+    #[test]
+    fn test_files_fill_in_what_is_missing_and_overwrite_nothing() {
+        let bundled = tempfile::tempdir().unwrap();
+        let root = tempfile::tempdir().unwrap();
+        std::fs::create_dir_all(bundled.path().join("loons")).unwrap();
+        std::fs::write(bundled.path().join("README.txt"), b"readme").unwrap();
+        std::fs::write(bundled.path().join("loons/a.jpg"), b"bundled").unwrap();
+        std::fs::write(bundled.path().join("loons/b.jpg"), b"bundled").unwrap();
+        std::fs::create_dir_all(root.path().join("tests/loons")).unwrap();
+        std::fs::write(root.path().join("tests/loons/a.jpg"), b"theirs").unwrap();
+
+        install_test_files(bundled.path(), root.path()).unwrap();
+        let tests = root.path().join("tests");
+        assert_eq!(std::fs::read(tests.join("README.txt")).unwrap(), b"readme");
+        assert_eq!(std::fs::read(tests.join("loons/a.jpg")).unwrap(), b"theirs");
+        assert_eq!(
+            std::fs::read(tests.join("loons/b.jpg")).unwrap(),
+            b"bundled"
+        );
+    }
+
+    #[test]
+    fn test_files_move_with_the_library() {
+        let from = tempfile::tempdir().unwrap();
+        let to = tempfile::tempdir().unwrap();
+        let target = to.path().join("lib");
+        std::fs::write(from.path().join("gavia.db"), b"db").unwrap();
+        std::fs::create_dir_all(from.path().join("tests/calls")).unwrap();
+        std::fs::write(from.path().join("tests/calls/a.mp3"), b"mp3").unwrap();
+
+        copy_library(from.path(), &target).unwrap();
+        assert_eq!(
+            std::fs::read(target.join("tests/calls/a.mp3")).unwrap(),
+            b"mp3"
+        );
+        remove_library(from.path());
+        assert!(!from.path().join("tests").exists());
     }
 
     fn make_library(dir: &Path, db: &[u8]) {
