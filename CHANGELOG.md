@@ -4,6 +4,13 @@ All notable changes to Gavia are recorded here. The format is based on [Keep a C
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-01
+
+### Added
+- **Test files.** The storage location now has a `tests` folder of photos and recordings to try every feature on: four loon photos (one from a drone with two loons, one with none), one photo of each invasive plant Vegnet finds, and a loon call and a bullfrog for Check an audio. Its `README.txt` says what each one should show and where it came from; all are public domain or CC0 except the drone photo, which has its location removed.
+- Gavia puts the folder there once, the first time this version starts. Delete it and it stays deleted. Moving the storage location takes it along.
+- The download is about 6 MB larger, for the test files.
+
 ## [0.6.0] - 2026-11-24
 
 ### Changed
