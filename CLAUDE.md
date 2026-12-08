@@ -163,6 +163,16 @@ history found there into the new default at startup, and keeps using the old
 folder if the rename fails. Changing a default without such a move orphans
 existing users' history.
 `user_version` versions the schema; migrations are forward-only.
+The storage location also holds `tests/`: sample photos and recordings for
+every feature, bundled from `resources/tests/` (its `README.txt` is what users
+read) and copied in by `Service::open` once per `storage::TEST_FILES_VERSION`,
+recorded as `testFiles` in `settings.json`, so a deleted folder stays deleted
+(a `GAVIA_DATA_DIR` location gets them without the note).
+Copies skip files already there, and moves carry the folder (`LIBRARY_ENTRIES`).
+Raise the version when the set changes. `tests/test_files.rs` runs the real
+models on every file and fails if one stops showing what the README promises or
+the README misses a file. Nothing in it may carry GPS: strip drone EXIF first
+(`exiftool -all= -tagsFromFile @ -Orientation`).
 
 **Settings** (`settings.rs`, `models.rs`, the settings half of `service.rs`)
 covers the storage location and the model. `settings.json` lives in Tauri's
@@ -244,7 +254,8 @@ presentational. No router — `page` is a `Page` state value.
   photos in `tests/fixtures/plants/` and, when present, the vegnet_v1 val split
   or `GAVIA_VEGNET_SPLIT`); `call_parity.rs` skips
   like `parity.rs` unless loonet's `data/looncall_raw` is there; `workflow.rs`
-  is the contract `src/services/` relies on; `parity.rs` skips unless the loonnet val split is at the default path or
+  is the contract `src/services/` relies on; `test_files.rs` checks the
+  shipped sample files against their README; `parity.rs` skips unless the loonnet val split is at the default path or
   `GAVIA_VAL_SPLIT`, so it never runs in CI.
 - **Frontend unit** — components and services in jsdom.
 - **`App.workflow.test.tsx`** — mocks only IPC (`mockIPC`), so the real service
