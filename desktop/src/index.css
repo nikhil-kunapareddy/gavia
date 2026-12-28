@@ -342,6 +342,17 @@ summary:focus-visible {
   max-height: 380px;
   object-fit: contain;
 }
+.preview-unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 300px;
+  padding: 70px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
 .icon-button {
   border: 0;
   background: var(--scrim);

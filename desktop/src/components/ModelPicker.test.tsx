@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { AppSettings, ModelEntry } from '../types/settings'
@@ -143,6 +143,19 @@ describe('ModelPicker', () => {
     expect(onSelect).toHaveBeenLastCalledWith('veg_v1')
     await user.keyboard('{ArrowDown}{End} ')
     expect(onSelect).toHaveBeenLastCalledWith('mine')
+  })
+
+  it('takes focus when clicked, so the keyboard works after a click in WebKit', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    render(<ModelPicker settings={settings()} onSelect={onSelect} />)
+    const menu = screen.getByRole('combobox', { name: 'Model' })
+
+    // fireEvent.click, unlike user.click, moves no focus: a click in WebKit.
+    fireEvent.click(menu)
+    expect(menu).toHaveFocus()
+    await user.keyboard('{ArrowDown}{Enter}')
+    expect(onSelect).toHaveBeenCalledWith('veg_v1')
   })
 
   it('follows the pointer', async () => {

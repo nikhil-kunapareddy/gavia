@@ -465,6 +465,9 @@ function App() {
     setPage('check')
   }
 
+  // Each page starts at its top, not where the last one was scrolled to.
+  useEffect(() => window.scrollTo(0, 0), [page])
+
   function navigate(nextPage: Page) {
     setPage(nextPage)
     setMobileMenu(false)

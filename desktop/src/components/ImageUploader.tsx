@@ -1,4 +1,4 @@
-import { ImagePlus, Upload, X } from 'lucide-react'
+import { ImageOff, ImagePlus, Upload, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { IMAGE_TYPES, MAX_BATCH_IMAGES, isZip, selectImages, type Skipped } from '../lib/batch'
 
@@ -17,6 +17,8 @@ export function ImageUploader({ file, previewUrl, onFiles, onRemove }: ImageUplo
   const [dragging, setDragging] = useState(false)
   const [opening, setOpening] = useState(false)
   const [error, setError] = useState('')
+  // The preview this webview couldn't draw, so a new file gets a fresh try.
+  const [unviewable, setUnviewable] = useState<string | null>(null)
 
   async function acceptFiles(list: ArrayLike<File> | null) {
     const files = Array.from(list ?? [])
@@ -54,7 +56,18 @@ export function ImageUploader({ file, previewUrl, onFiles, onRemove }: ImageUplo
     return (
       <div className="preview-card">
         <div className="preview-image-wrap">
-          <img src={previewUrl} alt={`Preview of ${file.name}`} />
+          {unviewable === previewUrl ? (
+            <p className="preview-unavailable">
+              <ImageOff size={28} aria-hidden="true" />
+              No preview for this file. Check it to see whether Gavia can read it.
+            </p>
+          ) : (
+            <img
+              src={previewUrl}
+              alt={`Preview of ${file.name}`}
+              onError={() => setUnviewable(previewUrl)}
+            />
+          )}
           <button
             className="icon-button preview-remove"
             onClick={onRemove}

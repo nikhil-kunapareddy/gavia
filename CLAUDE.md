@@ -307,6 +307,11 @@ may bypass the approval in pull-request mode).
   phase semaphore timed out* at `NSSavePanel.m:448`. Check
   `log show --predicate 'process == "gavia"'` and the click-to-crash gap before
   suspecting the bundle.
+- **`dragDropEnabled: false` on the window is load-bearing.** At Tauri's
+  default the native handler claims every file drop (it returns `true`, which
+  blocks the webview's own), so the drop zones in `ImageUploader` and
+  `AudioUploader` never receive a file, on every platform. jsdom tests can't
+  see this; only a drop onto a built app can.
 - `hardenedRuntime` is off: pointless without notarisation.
 - The `.dmg` is built by `scripts/make-dmg.sh` with `hdiutil create`, not
   Tauri's dmg target (which races Spotlight on unmount and fails with

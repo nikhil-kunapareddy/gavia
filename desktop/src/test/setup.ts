@@ -59,6 +59,9 @@ if (typeof URL.createObjectURL !== 'function') {
   URL.revokeObjectURL = vi.fn()
 }
 
+// jsdom only logs "Not implemented" for this; App calls it on every page change.
+window.scrollTo = vi.fn()
+
 beforeEach(() => {
   localStorage.clear()
 })
