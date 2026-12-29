@@ -101,6 +101,15 @@ describe('App navigation', () => {
     expect(screen.getByRole('heading', { name: /Is this a loon\?/ })).toBeInTheDocument()
   })
 
+  it('starts each page at its top', async () => {
+    const user = userEvent.setup()
+    await renderApp()
+    const scrollTo = vi.spyOn(window, 'scrollTo')
+
+    await user.click(screen.getByRole('button', { name: /Settings/ }))
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+  })
+
   it('keeps how to use Gavia behind the help button, not in settings', async () => {
     const user = userEvent.setup()
     await renderApp()

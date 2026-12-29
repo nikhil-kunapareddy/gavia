@@ -173,6 +173,24 @@ fn reset_returns_to_the_default() {
 }
 
 #[test]
+fn reset_ignores_a_finder_file_left_in_the_default() {
+    let f = Fixture::new();
+    save_one(&f.service);
+    // Finder writes .DS_Store into any folder it has shown, as Open folder does.
+    std::fs::write(f.default_dir().join(".DS_Store"), b"finder").unwrap();
+    f.service
+        .set_data_dir(Some(f.root.join("elsewhere")))
+        .unwrap();
+
+    let view = f.service.set_data_dir(None).unwrap();
+
+    assert!(view.is_default_data_dir);
+    assert_eq!(PathBuf::from(&view.data_dir), f.default_dir());
+    assert_eq!(view.saved_checks, 1);
+    assert!(!f.default_dir().join("Gavia").exists());
+}
+
+#[test]
 fn refuses_relative_paths_and_folders_inside_the_current_one() {
     let f = Fixture::new();
     save_one(&f.service);

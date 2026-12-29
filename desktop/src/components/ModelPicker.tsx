@@ -135,7 +135,13 @@ export function ModelPicker({ settings, disabled = false, onSelect }: ModelPicke
             aria-controls={`${id}-list`}
             aria-activedescendant={expanded ? optionId(active) : undefined}
             disabled={locked}
-            onClick={() => (expanded ? setOpen(false) : show())}
+            onClick={(event) => {
+              // WebKit (the macOS app) doesn't focus a clicked button, and
+              // without focus the arrow keys, Enter and closing on blur all fail.
+              event.currentTarget.focus()
+              if (expanded) setOpen(false)
+              else show()
+            }}
             onKeyDown={onKeyDown}
             onBlur={() => setOpen(false)}
           >

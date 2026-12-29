@@ -232,6 +232,25 @@ describe('once a file is chosen', () => {
     expect(screen.getByText('2.00 MB')).toBeInTheDocument()
   })
 
+  it("says so when the webview can't draw the preview", () => {
+    const { rerender } = renderWithFile(imageFile('notes.jpg'))
+    fireEvent.error(screen.getByAltText('Preview of notes.jpg'))
+
+    expect(screen.queryByAltText('Preview of notes.jpg')).toBeNull()
+    expect(screen.getByText(/No preview for this file/)).toBeInTheDocument()
+
+    // The next file gets its own try.
+    rerender(
+      <ImageUploader
+        file={imageFile('loon.jpg')}
+        previewUrl="blob:next"
+        onFiles={onFiles}
+        onRemove={onRemove}
+      />,
+    )
+    expect(screen.getByAltText('Preview of loon.jpg')).toBeInTheDocument()
+  })
+
   it('offers a labelled way to remove it', async () => {
     const user = userEvent.setup()
     renderWithFile()

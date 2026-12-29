@@ -28,6 +28,24 @@ pub fn open(root: &Path) -> Result<Repository, String> {
 /// What Gavia keeps in a storage location, and so what a move carries along.
 const LIBRARY_ENTRIES: [&str; 5] = ["gavia.db", "images", "thumbs", "models", TEST_FILES_DIR];
 
+/// Files the operating system leaves in folders it has shown (Finder's
+/// `.DS_Store`, Explorer's `Thumbs.db`). A folder holding only these is empty
+/// as far as Gavia is concerned, so they never push a history into a nested
+/// `Gavia` folder or keep an emptied location on disk.
+const OS_CLUTTER: [&str; 4] = [".DS_Store", ".localized", "Thumbs.db", "desktop.ini"];
+
+/// Whether `dir` holds nothing but [`OS_CLUTTER`]; a missing folder is empty.
+fn is_empty(dir: &Path) -> bool {
+    match std::fs::read_dir(dir) {
+        Ok(entries) => entries.flatten().all(|entry| {
+            OS_CLUTTER
+                .iter()
+                .any(|name| entry.file_name() == std::ffi::OsStr::new(name))
+        }),
+        Err(e) => e.kind() == std::io::ErrorKind::NotFound,
+    }
+}
+
 /// The folder of sample photos and recordings in a storage location.
 pub const TEST_FILES_DIR: &str = "tests";
 
@@ -82,10 +100,6 @@ impl Destination {
 /// scattering `gavia.db` and `images/` among the user's own files.
 pub fn resolve_destination(folder: &Path) -> Result<Destination, String> {
     let is_library = |dir: &Path| dir.join("gavia.db").is_file();
-    let is_empty = |dir: &Path| match std::fs::read_dir(dir) {
-        Ok(mut entries) => entries.next().is_none(),
-        Err(e) => e.kind() == std::io::ErrorKind::NotFound,
-    };
 
     if is_library(folder) {
         return Ok(Destination::Existing(folder.to_path_buf()));
@@ -169,8 +183,9 @@ pub fn copy_library(from: &Path, to: &Path) -> std::io::Result<()> {
     copied
 }
 
-/// Delete Gavia's own files from `dir`, and `dir` itself if that empties it.
-/// Anything else the user keeps there is left alone.
+/// Delete Gavia's own files from `dir`, and `dir` itself if that empties it
+/// (leftover [`OS_CLUTTER`] goes with it). Anything else the user keeps there
+/// is left alone.
 pub fn remove_library(dir: &Path) {
     for name in LIBRARY_ENTRIES
         .iter()
@@ -188,7 +203,12 @@ pub fn remove_library(dir: &Path) {
             log::warn!("could not remove {}: {e}", path.display());
         }
     }
-    let _ = std::fs::remove_dir(dir);
+    if is_empty(dir) {
+        for name in OS_CLUTTER {
+            let _ = std::fs::remove_file(dir.join(name));
+        }
+        let _ = std::fs::remove_dir(dir);
+    }
 }
 
 fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
@@ -246,6 +266,39 @@ mod tests {
         assert_eq!(
             resolve_destination(dir.path()),
             Ok(Destination::Existing(dir.path().join("Gavia")))
+        );
+    }
+
+    #[test]
+    fn a_folder_holding_only_os_clutter_counts_as_empty() {
+        let dir = tempfile::tempdir().unwrap();
+        for name in OS_CLUTTER {
+            std::fs::write(dir.path().join(name), b"x").unwrap();
+        }
+        assert_eq!(
+            resolve_destination(dir.path()),
+            Ok(Destination::Empty(dir.path().into()))
+        );
+    }
+
+    #[test]
+    fn removing_a_history_takes_os_clutter_and_the_folder_too() {
+        let parent = tempfile::tempdir().unwrap();
+        let dir = parent.path().join("lib");
+        std::fs::create_dir_all(dir.join("images")).unwrap();
+        std::fs::write(dir.join("gavia.db"), b"db").unwrap();
+        std::fs::write(dir.join(".DS_Store"), b"finder").unwrap();
+
+        remove_library(&dir);
+        assert!(!dir.exists());
+
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join(".DS_Store"), b"finder").unwrap();
+        std::fs::write(dir.join("keep.txt"), b"user file").unwrap();
+        remove_library(&dir);
+        assert!(
+            dir.join(".DS_Store").exists(),
+            "clutter stays beside user files"
         );
     }
 
