@@ -4,6 +4,18 @@ All notable changes to Gavia are recorded here. The format is based on [Keep a C
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-29
+
+### Fixed
+- **Drag and drop works.** Dropping photos, a zip or a recording onto Check an image or Check an audio did nothing in the app; the window's own drop handling took every file before the page could.
+- **Use default** puts the history in the default folder itself, not in a `Gavia` folder inside it, when that folder holds only files the system leaves behind (`.DS_Store`, `Thumbs.db`). Moving the history away removes those and the emptied folder too.
+- The **Model** menu answers the arrow keys and Enter after a click, and closes when you click elsewhere.
+- Each page opens at its top, not at the last page's scroll position.
+- A photo the app can't preview says "No preview for this file" instead of showing a broken image.
+
+### Security
+- Updated `serde_json` (1.0.157) for RUSTSEC-2026-0649, -0650 and -0659, and `zbus` (5.19.1, Linux only) for RUSTSEC-2026-0724.
+
 ## [0.7.0] - 2026-12-01
 
 ### Added
