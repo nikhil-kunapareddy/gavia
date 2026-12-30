@@ -20,7 +20,7 @@ export function UpdateBanner({
     <section className="update-banner" aria-label="Update">
       <Download size={18} />
       <p>
-        <strong>Gavia {version} is ready.</strong> {error || 'Restart to start using it.'}
+        <strong>Gavia AI {version} is ready.</strong> {error || 'Restart to start using it.'}
       </p>
       <div className="update-actions">
         <button className="button button-dark" onClick={onInstall} disabled={installing}>

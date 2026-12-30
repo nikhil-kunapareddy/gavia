@@ -1,9 +1,9 @@
-Gavia test files
-================
+Gavia AI test files
+===================
 
-Photos and recordings to try every part of Gavia on. Open them from the app
-the way you would open your own files. Gavia put this folder here once; if you
-delete it, it stays deleted.
+Photos and recordings to try every part of Gavia AI on. Open them from the
+app the way you would open your own files. Gavia AI put this folder here once;
+if you delete it, it stays deleted.
 
 
 loons/  ->  Check an image, with the Model menu on Loonet 1.0 (Loons)

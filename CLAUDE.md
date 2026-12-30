@@ -320,8 +320,22 @@ may bypass the approval in pull-request mode).
 - The `.dmg` window layout is a checked-in Finder `.DS_Store`
   (`src-tauri/installer/dmg-DS_Store`, made by `dmg-layout.py`), because
   `hdiutil create` never mounts the image for Finder to lay out. It finds
-  `.background.tiff` by path, so the volume name must stay `Gavia`, and the
-  icon positions refer to `Gavia.app` and `Applications` by name.
+  `.background.tiff` by path on a volume named after `productName` (`Gavia AI`),
+  and the icon positions refer to `Gavia AI.app` and `Applications` by name, so
+  changing `productName` means regenerating it (`dmg-layout.py` says how).
+- **The app is "Gavia AI"; everything that identifies it is still `gavia`.**
+  `productName` names the bundles, window, installers, Start menu and package
+  names, and was `Gavia` until the rename. The identifier
+  (`ai.humanitarians.gavia`, which keys `settings.json`, webview storage and
+  the macOS bundle), the binary (`gavia`), the data folders and the repo stay as
+  they were: renaming them orphans settings or history. Windows and Linux
+  key installs on the product name, so the rename is bridged there:
+  `installer/nsis-hooks.nsh` silently runs the old `Gavia` uninstaller first
+  (it deletes only files it installed by name, and moves `tests\` out of reach,
+  because the install folder is the history folder), and the deb/rpm conflict
+  with, replace or obsolete `gavia`. macOS updates swap the bundle in place, so
+  an updated copy stays at `Gavia.app`. Release assets get dots for spaces
+  (`Gavia.AI_…`); `updater-manifest.mjs` builds URLs from the uploaded names.
 - Installers are unsigned (ad-hoc on macOS), so Gatekeeper and SmartScreen warn;
   the README documents the workaround.
 - Dependencies build without debug info (`[profile.dev.package."*"]`); a debug

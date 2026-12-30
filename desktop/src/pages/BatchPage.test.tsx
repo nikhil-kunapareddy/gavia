@@ -98,7 +98,7 @@ describe('before checking', () => {
   })
 
   it('shows what was left out when the images were chosen', () => {
-    renderPage(waiting(), null, { notice: "Left out 1 file Gavia can't check: notes.txt." })
+    renderPage(waiting(), null, { notice: "Left out 1 file Gavia AI can't check: notes.txt." })
     expect(screen.getByText(/Left out 1 file/)).toBeInTheDocument()
   })
 })

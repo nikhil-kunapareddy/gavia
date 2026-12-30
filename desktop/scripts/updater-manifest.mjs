@@ -1,4 +1,4 @@
-// Write latest.json, the file installed copies of Gavia read to find updates.
+// Write latest.json, the file installed copies of Gavia AI read to find updates.
 //
 //   node scripts/updater-manifest.mjs <tag> <folder of .sig files> > latest.json
 //
@@ -47,5 +47,5 @@ for (const [platform, matches] of Object.entries(PLATFORMS)) {
   }
 }
 
-const manifest = { version, notes: `Gavia ${tag}`, pub_date: new Date().toISOString(), platforms }
+const manifest = { version, notes: `Gavia AI ${tag}`, pub_date: new Date().toISOString(), platforms }
 console.log(JSON.stringify(manifest, null, 2))

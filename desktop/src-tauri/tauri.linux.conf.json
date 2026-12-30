@@ -4,6 +4,21 @@
       "deb",
       "rpm",
       "appimage"
-    ]
+    ],
+    "linux": {
+      "deb": {
+        "conflicts": [
+          "gavia"
+        ],
+        "replaces": [
+          "gavia"
+        ]
+      },
+      "rpm": {
+        "obsoletes": [
+          "gavia"
+        ]
+      }
+    }
   }
 }

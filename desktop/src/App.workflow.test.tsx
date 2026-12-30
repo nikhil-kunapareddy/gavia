@@ -447,14 +447,14 @@ describe('when the core misbehaves', () => {
     routeCore(
       failingCore({
         code: 'MODEL_UNAVAILABLE',
-        message: 'The detection model is not available. Please restart Gavia.',
+        message: 'The detection model is not available. Please restart Gavia AI.',
         status: 503,
       }),
     )
 
     await uploadAndCheck(user)
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/restart Gavia/)
+    expect(await screen.findByRole('alert')).toHaveTextContent(/restart Gavia AI/)
   })
 
   it('hides an internal error behind a generic message', async () => {
@@ -616,7 +616,7 @@ describe('checking several images at once', () => {
     ])
 
     expect(await screen.findByRole('button', { name: /Check for loons/ })).toBeInTheDocument()
-    expect(screen.getByText("Left out 1 file Gavia can't check: notes.txt.")).toBeInTheDocument()
+    expect(screen.getByText("Left out 1 file Gavia AI can't check: notes.txt.")).toBeInTheDocument()
   })
 
   it('starts over from the uploader', async () => {
@@ -694,7 +694,7 @@ describe('when a batch runs into trouble', () => {
     const unavailable = vi.fn<Handler>(
       failingCore({
         code: 'MODEL_UNAVAILABLE',
-        message: 'The detection model is not available. Please restart Gavia.',
+        message: 'The detection model is not available. Please restart Gavia AI.',
         status: 503,
       }),
     )
@@ -702,7 +702,7 @@ describe('when a batch runs into trouble', () => {
 
     await checkBatchOf(['a.jpg', 'b.jpg', 'c.jpg'])
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/restart Gavia/)
+    expect(await screen.findByRole('alert')).toHaveTextContent(/restart Gavia AI/)
     expect(unavailable).toHaveBeenCalledTimes(1)
     expect(screen.getAllByRole('button', { name: /Waiting/ })).toHaveLength(2)
   })
@@ -830,7 +830,7 @@ describe('listening for loon calls', () => {
   it.each([
     ['DECODE_FAILED', 'This recording could not be read (end of stream).'],
     ['RECORDING_TOO_LARGE', 'This recording is longer than 4 hours.'],
-    ['MODEL_UNAVAILABLE', 'The loon call model is not available. Please restart Gavia.'],
+    ['MODEL_UNAVAILABLE', 'The loon call model is not available. Please restart Gavia AI.'],
   ])('shows what the core says when it answers %s', async (code, message) => {
     const user = userEvent.setup()
     await renderApp()

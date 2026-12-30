@@ -17,7 +17,7 @@ export async function chooseDataDir(current: string): Promise<AppSettings | null
   const picked = await open({
     directory: true,
     defaultPath: current,
-    title: 'Choose where Gavia keeps your saved checks',
+    title: 'Choose where Gavia AI keeps your saved checks',
   })
   if (typeof picked !== 'string') return null
   return call<AppSettings>('set_data_dir', { path: picked })

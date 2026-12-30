@@ -292,7 +292,7 @@ it('shows the app version', async () => {
   await openSettings()
   expect(screen.getByRole('heading', { name: 'App version' })).toBeInTheDocument()
   expect(screen.getByText('0.1.0')).toBeInTheDocument()
-  expect(screen.queryByText('Gavia 0.1.0')).not.toBeInTheDocument()
+  expect(screen.queryByText('Gavia AI 0.1.0')).not.toBeInTheDocument()
 })
 
 it('reports settings that fail to load', async () => {

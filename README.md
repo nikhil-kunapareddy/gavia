@@ -2,7 +2,7 @@
 
 <img src=".github/banner.png" width="100%" alt="A common loon on a misty northern lake at dawn">
 
-# Gavia
+# Gavia AI
 
 **Find loons in field photographs. Free, open source, and 100% on your computer.**
 
@@ -18,19 +18,19 @@
 
 </div>
 
-## What is Gavia?
+## What is Gavia AI?
 
-Gavia is a desktop app for loon research and conservation work. Open a photo, and Gavia draws a box around every loon it finds, with a confidence score for each. Keep the results worth keeping and come back to them later.
+Gavia AI is a desktop app for loon research and conservation work. Open a photo, and Gavia AI draws a box around every loon it finds, with a confidence score for each. Keep the results worth keeping and come back to them later.
 
 It is built to support expert judgment, not to replace it. Every result is meant to be reviewed by a person who knows loons.
 
 **Invasive plants too.** The **Model** menu on Check an image switches from loons to Vegnet, which looks for four invasive lake plants (purple loosestrife, common reed, water chestnut and yellow flag iris) and names the species on each box.
 
-Gavia does all its work on your own computer. It **works without internet**, it's **free**, and **your photos never leave your machine**.
+Gavia AI does all its work on your own computer. It **works without internet**, it's **free**, and **your photos never leave your machine**.
 
 ## How it works
 
-1. **Install Gavia** and open it. The detection model comes with the app, so there's nothing else to download.
+1. **Install Gavia AI** and open it. The detection model comes with the app, so there's nothing else to download.
 2. **Choose photos.** Pick one, several, or a zip of them, up to 25 images at a time. JPEG, PNG and WebP all work, including the MPO files many cameras produce, up to 20 MB each.
 3. **Review and keep.** Check the boxes, give a thumbs up or down, and save the result to your history. You can also download a copy of the photo with the boxes drawn on it.
 
@@ -38,7 +38,7 @@ Gavia does all its work on your own computer. It **works without internet**, it'
 
 ## Why people use it
 
-|  | Gavia | Uploading to a cloud service |
+|  | Gavia AI | Uploading to a cloud service |
 | --- | --- | --- |
 | **Your photos** | Stay on your computer | Sent to someone else's server |
 | **In the field** | Works offline | Needs a connection |
@@ -46,7 +46,7 @@ Gavia does all its work on your own computer. It **works without internet**, it'
 | **Account** | Not needed | Usually required |
 
 - **💻 Runs on an ordinary laptop.** No GPU, no server, a download of about 105 MB with all three models.
-- **🎯 Measured.** On the `loonnet_v1` validation photos, Gavia finds 88% of labelled loons, and 91% of the boxes it draws are real loons (details below).
+- **🎯 Measured.** On the `loonnet_v1` validation photos, Gavia AI finds 88% of labelled loons, and 91% of the boxes it draws are real loons (details below).
 - **🗂️ Keeps a record.** The original photo is saved byte-for-byte next to the boxes, exactly as the reviewer saw them.
 - **🧭 Honest about uncertainty.** Every box shows a confidence score, so you can see which ones deserve a closer look.
 
@@ -65,17 +65,17 @@ Gavia does all its work on your own computer. It **works without internet**, it'
 ### Installing
 
 **Mac**
-1. Open the `.dmg` file and drag Gavia into your Applications folder.
-2. The first time, right-click Gavia in Applications and choose **Open**, then **Open** again. macOS asks because the app isn't signed with an Apple developer certificate yet. You only need to do this once.
+1. Open the `.dmg` file and drag Gavia AI into your Applications folder.
+2. The first time, right-click Gavia AI in Applications and choose **Open**, then **Open** again. macOS asks because the app isn't signed with an Apple developer certificate yet. You only need to do this once.
 
 **Windows**
 1. Run the `-setup.exe` file.
 2. If a blue "Windows protected your PC" box appears, click **More info**, then **Run anyway**. You only need to do this once.
 
 **Linux**
-- **`.deb`:** double-click it to install with your software center, or run `sudo apt install ./Gavia_*.deb`.
-- **`.rpm`:** double-click it, or run `sudo dnf install ./Gavia-*.rpm`.
-- **`.AppImage`:** make it runnable with `chmod +x Gavia_*.AppImage`, then double-click it.
+- **`.deb`:** double-click it to install with your software center, or run `sudo apt install ./Gavia*.deb`.
+- **`.rpm`:** double-click it, or run `sudo dnf install ./Gavia*.rpm`.
+- **`.AppImage`:** make it runnable with `chmod +x Gavia*.AppImage`, then double-click it.
 
 The extra steps on Mac and Windows are there because the app isn't signed by Apple or Microsoft yet.
 
@@ -84,7 +84,7 @@ The extra steps on Mac and Windows are there because the app isn't signed by App
 <details>
 <summary><b>Does anything get sent over the internet?</b></summary>
 
-Only an update check. When Gavia starts, it asks GitHub whether a newer version is out and, if one is, downloads it and offers to restart into it. You can turn this off in **Settings → Updates**. The detector runs on your computer, your photos never leave it, and there's no account and no analytics.
+Only an update check. When Gavia AI starts, it asks GitHub whether a newer version is out and, if one is, downloads it and offers to restart into it. You can turn this off in **Settings → Updates**. The detector runs on your computer, your photos never leave it, and there's no account and no analytics.
 
 </details>
 
@@ -128,9 +128,9 @@ Only on your computer:
 
 Inside it, `gavia.db` holds the results, `images/` holds your original photos exactly as you opened them, and `thumbs/` holds small previews. You can delete a single check or clear everything from the History screen.
 
-There's also a `tests/` folder of sample photos and recordings to try each feature on: loons, the four invasive plants, and a loon call, plus a few with nothing to find. Its `README.txt` says what each one should show. Gavia puts it there once; delete it and it stays deleted.
+There's also a `tests/` folder of sample photos and recordings to try each feature on: loons, the four invasive plants, and a loon call, plus a few with nothing to find. Its `README.txt` says what each one should show. Gavia AI puts it there once; delete it and it stays deleted.
 
-To keep them somewhere else, such as an external drive, open **Settings → Storage location → Change…**. Gavia moves your history to the new folder.
+To keep them somewhere else, such as an external drive, open **Settings → Storage location → Change…**. Gavia AI moves your history to the new folder.
 
 </details>
 
@@ -144,14 +144,14 @@ Not yet. The engine that runs the model, ONNX Runtime, doesn't publish a build f
 <details>
 <summary><b>What about drone photos where birds are tiny?</b></summary>
 
-Gavia can split a large photo into overlapping tiles so small birds stay visible to the model. It's off by default because it hurts accuracy on typical photos, where loons are large in the frame: on `loonnet_v1`, precision drops from 0.906 to 0.074 with tiling on. To try it on top-down drone imagery, start Gavia with the environment variable `GAVIA_TILING=true`, and measure the result first (see [CONTRIBUTING.md](CONTRIBUTING.md#measure-accuracy)).
+Gavia AI can split a large photo into overlapping tiles so small birds stay visible to the model. It's off by default because it hurts accuracy on typical photos, where loons are large in the frame: on `loonnet_v1`, precision drops from 0.906 to 0.074 with tiling on. To try it on top-down drone imagery, start Gavia AI with the environment variable `GAVIA_TILING=true`, and measure the result first (see [CONTRIBUTING.md](CONTRIBUTING.md#measure-accuracy)).
 
 </details>
 
 <details>
 <summary><b>I used an earlier version. Do I lose my history?</b></summary>
 
-No. Gavia keeps saved checks in the same folder and format it always has, so your history is there when you open the new version.
+No. Gavia AI keeps saved checks in the same folder and format it always has, so your history is there when you open the new version. That holds across the change of name too: Gavia AI used to be called Gavia, and its folders keep that name. Updating from inside the app replaces the old one. If you install a new download instead, the Windows installer and the Linux `.deb` and `.rpm` remove the old Gavia for you; on a Mac, drag the old Gavia from Applications to the Trash.
 
 </details>
 
@@ -164,7 +164,7 @@ Please [open an issue](https://github.com/nikhil-kunapareddy/gavia/issues/new/ch
 
 ## What's next
 
-Gavia is growing from one task into a set of tools for loon habitat work. The required features are:
+Gavia AI is growing from one task into a set of tools for loon habitat work. The required features are:
 
 1. **Common Loon detection** (available now)
 2. **Common Loon counting** (per-photo counts now; survey totals and CSV export next)
@@ -175,7 +175,7 @@ Gavia is growing from one task into a set of tools for loon habitat work. The re
 
 The **[roadmap](ROADMAP.md)** has the status of each and what it needs, plus signed installers and the rest.
 
-## Help build Gavia
+## Help build Gavia AI
 
 Everyone is welcome, and you don't have to write code. Bug reports, labelled photos, ideas and design feedback all help.
 
@@ -186,7 +186,7 @@ Everyone is welcome, and you don't have to write code. Bug reports, labelled pho
 | **Computer vision** | Training and evaluating better models |
 | **Loons** | Labelling photos and telling us where the model gets it wrong |
 
-Start with the **[contributing guide](CONTRIBUTING.md)**. It explains how to set up your computer, run and test Gavia, and send your first change.
+Start with the **[contributing guide](CONTRIBUTING.md)**. It explains how to set up your computer, run and test Gavia AI, and send your first change.
 
 ## Licence
 
@@ -198,6 +198,6 @@ The loon call model contains [BirdNET 2.4](https://github.com/birdnet-team/BirdN
 
 <div align="center">
 
-**If Gavia helps your fieldwork, a star helps other researchers find it.**
+**If Gavia AI helps your fieldwork, a star helps other researchers find it.**
 
 </div>

@@ -79,12 +79,12 @@ if (dry) {
 
 const notes =
   channel === 'stable'
-    ? `Gavia ${tag}. Download the file for your computer below; see the README for install steps.`
-    : `A ${channel} build of Gavia ${version}, for testing. It may have rough edges — please report anything that goes wrong.`
+    ? `Gavia AI ${tag}. Download the file for your computer below; see the README for install steps.`
+    : `A ${channel} build of Gavia AI ${version}, for testing. It may have rough edges — please report anything that goes wrong.`
 
-run('git', ['tag', '-a', tag, '-m', `Gavia ${tag}`], { stdio: 'inherit' })
+run('git', ['tag', '-a', tag, '-m', `Gavia AI ${tag}`], { stdio: 'inherit' })
 run('git', ['push', 'origin', tag], { stdio: 'inherit' })
-run('gh', ['release', 'create', tag, '--repo', REPO, '--verify-tag', '--prerelease', '--title', `Gavia ${tag}`, '--notes', notes], {
+run('gh', ['release', 'create', tag, '--repo', REPO, '--verify-tag', '--prerelease', '--title', `Gavia AI ${tag}`, '--notes', notes], {
   stdio: 'inherit',
 })
 

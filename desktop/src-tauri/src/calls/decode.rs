@@ -80,7 +80,7 @@ pub fn sniff(bytes: &[u8]) -> Result<Container, AudioError> {
         return Ok(Container::Mp3);
     }
     Err(AudioError::Unsupported(format!(
-        "This file is not a recording Gavia can read. {SUPPORTED}"
+        "This file is not a recording Gavia AI can read. {SUPPORTED}"
     )))
 }
 

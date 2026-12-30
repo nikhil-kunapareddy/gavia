@@ -98,7 +98,7 @@ describe('when something went wrong', () => {
 
 describe('when files were left out', () => {
   it('says which', () => {
-    renderPage({ ...chosenFile(), notice: "Left out 1 file Gavia can't check: notes.txt." })
+    renderPage({ ...chosenFile(), notice: "Left out 1 file Gavia AI can't check: notes.txt." })
     expect(screen.getByText(/Left out 1 file/)).toBeInTheDocument()
   })
 })

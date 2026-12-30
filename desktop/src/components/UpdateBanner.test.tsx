@@ -21,7 +21,7 @@ describe('UpdateBanner', () => {
     const user = userEvent.setup()
     const props = renderBanner()
 
-    expect(screen.getByText('Gavia 0.3.0 is ready.')).toBeInTheDocument()
+    expect(screen.getByText('Gavia AI 0.3.0 is ready.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Restart now' }))
 
     expect(props.onInstall).toHaveBeenCalledTimes(1)
