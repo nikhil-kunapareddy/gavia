@@ -17,6 +17,9 @@ updates:
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
-    directory: /
+    # / covers .github/workflows only; our composite actions need their own entry.
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly
