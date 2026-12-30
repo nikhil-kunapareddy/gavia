@@ -4,6 +4,15 @@ All notable changes to Gavia are recorded here. The format is based on [Keep a C
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-29
+
+### Changed
+- **Gavia is now Gavia AI.** The new name is on the window, the menu bar, the installers and throughout the app. Saved history, settings and the storage folder (still named `Gavia`) carry over untouched.
+- Updating from inside the app replaces the old version, as before; on a Mac an updated copy keeps its `Gavia` file name in Applications. Installing a new download instead: the Windows installer removes the old Gavia first, and the Linux `.deb` and `.rpm` (now `gavia-ai`) replace the `gavia` package. On a Mac, drag the old Gavia to the Trash.
+
+### Security
+- Updated `zbus` (5.19.2) and `zvariant` (5.15.2), both Linux only, for RUSTSEC-2026-0740 and RUSTSEC-2026-0741.
+
 ## [0.7.1] - 2026-12-29
 
 ### Fixed
