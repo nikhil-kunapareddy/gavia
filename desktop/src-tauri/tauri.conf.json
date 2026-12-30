@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Gavia",
+  "productName": "Gavia AI",
   "version": "0.7.1",
   "identifier": "ai.humanitarians.gavia",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Gavia",
+        "title": "Gavia AI",
         "url": "index.html",
         "width": 1280,
         "height": 880,
@@ -50,7 +50,7 @@
     },
     "category": "Utility",
     "shortDescription": "Find loons in field photographs, offline.",
-    "longDescription": "Gavia finds loons in field photographs: open an image, get bounding boxes with confidence scores, keep the ones worth keeping. Everything runs on your computer.",
+    "longDescription": "Gavia AI finds loons in field photographs: open an image, get bounding boxes with confidence scores, keep the ones worth keeping. Everything runs on your computer.",
     "publisher": "Humanitarians AI",
     "copyright": "AGPL-3.0-only",
     "license": "AGPL-3.0-only"

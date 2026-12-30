@@ -66,7 +66,7 @@ export async function call<T>(command: string, args?: Args): Promise<T> {
     if (isCoreError(cause)) {
       throw new ApiError(cause.code, cause.message, cause.status ?? 0, cause.requestId)
     }
-    throw new ApiError('INTERNAL_ERROR', 'Something went wrong inside Gavia.', 0)
+    throw new ApiError('INTERNAL_ERROR', 'Something went wrong inside Gavia AI.', 0)
   }
 }
 

@@ -26,7 +26,7 @@ export function SiteHeader({
           onClick={() => onNavigate('check')}
           aria-label="Go to check an image"
         >
-          <strong>Gavia</strong>
+          <strong>Gavia AI</strong>
         </button>
         <nav
           className={`main-nav ${mobileMenuOpen ? 'nav-open' : ''}`}

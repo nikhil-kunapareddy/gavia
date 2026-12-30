@@ -61,7 +61,7 @@ impl ApiError {
         // means nothing to a reviewer and is in the log for whoever needs it.
         Self::new(
             "MODEL_UNAVAILABLE",
-            "The detection model is not available. Please restart Gavia.",
+            "The detection model is not available. Please restart Gavia AI.",
             503,
         )
     }
@@ -75,13 +75,17 @@ impl ApiError {
     pub fn call_model_unavailable() -> Self {
         Self::new(
             "MODEL_UNAVAILABLE",
-            "The loon call model is not available. Please restart Gavia.",
+            "The loon call model is not available. Please restart Gavia AI.",
             503,
         )
     }
 
     pub fn internal(cause: impl std::fmt::Display) -> Self {
-        let error = Self::new("INTERNAL_ERROR", "Something went wrong inside Gavia.", 500);
+        let error = Self::new(
+            "INTERNAL_ERROR",
+            "Something went wrong inside Gavia AI.",
+            500,
+        );
         log::error!("internal error {}: {cause}", error.request_id);
         error
     }

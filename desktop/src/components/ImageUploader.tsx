@@ -59,7 +59,7 @@ export function ImageUploader({ file, previewUrl, onFiles, onRemove }: ImageUplo
           {unviewable === previewUrl ? (
             <p className="preview-unavailable">
               <ImageOff size={28} aria-hidden="true" />
-              No preview for this file. Check it to see whether Gavia can read it.
+              No preview for this file. Check it to see whether Gavia AI can read it.
             </p>
           ) : (
             <img

@@ -115,7 +115,7 @@ pub fn resolve_destination(folder: &Path) -> Result<Destination, String> {
         return Ok(Destination::Empty(nested));
     }
     Err(format!(
-        "{} already has a Gavia folder that isn't a Gavia history. Choose another folder.",
+        "{} already has a Gavia folder that isn't a Gavia AI history. Choose another folder.",
         folder.display()
     ))
 }

@@ -139,7 +139,7 @@ function App() {
       await update.install()
     } catch (cause) {
       console.error('Could not install the update:', cause)
-      setUpdateError('It could not be installed here; download it from the Gavia releases page.')
+      setUpdateError('It could not be installed here; download it from the Gavia AI releases page.')
       setInstalling(false)
     }
   }

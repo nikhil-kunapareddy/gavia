@@ -246,7 +246,7 @@ describe('describing what was left out', () => {
 
   it('names a single file by its own name, not its path in the zip', () => {
     expect(describeSkipped([{ name: 'trip/notes.txt', reason: 'format' }])).toBe(
-      "Left out 1 file Gavia can't check: notes.txt.",
+      "Left out 1 file Gavia AI can't check: notes.txt.",
     )
   })
 
@@ -256,7 +256,7 @@ describe('describing what was left out', () => {
       reason: 'format' as const,
     }))
     expect(describeSkipped(skipped)).toBe(
-      "Left out 5 files Gavia can't check: a.txt, b.txt, c.txt and 2 more.",
+      "Left out 5 files Gavia AI can't check: a.txt, b.txt, c.txt and 2 more.",
     )
   })
 })

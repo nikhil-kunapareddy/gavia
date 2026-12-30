@@ -121,7 +121,7 @@ describe('error mapping', () => {
 
     await expect(call('detect')).rejects.toMatchObject({
       code: 'INTERNAL_ERROR',
-      message: 'Something went wrong inside Gavia.',
+      message: 'Something went wrong inside Gavia AI.',
       status: 0,
     })
   })

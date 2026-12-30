@@ -12,5 +12,5 @@ import { inApp } from './api'
  */
 export async function confirmAction(message: string, okLabel: string): Promise<boolean> {
   if (!inApp()) return window.confirm(message)
-  return ask(message, { title: 'Gavia', kind: 'warning', okLabel, cancelLabel: 'Cancel' })
+  return ask(message, { title: 'Gavia AI', kind: 'warning', okLabel, cancelLabel: 'Cancel' })
 }

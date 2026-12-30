@@ -177,5 +177,5 @@ export function describeSkipped(skipped: Skipped[]): string {
   const shown = skipped.slice(0, 3).map((item) => baseName(item.name))
   const more = skipped.length - shown.length
   const files = skipped.length === 1 ? '1 file' : `${skipped.length} files`
-  return `Left out ${files} Gavia can't check: ${shown.join(', ')}${more ? ` and ${more} more` : ''}.`
+  return `Left out ${files} Gavia AI can't check: ${shown.join(', ')}${more ? ` and ${more} more` : ''}.`
 }

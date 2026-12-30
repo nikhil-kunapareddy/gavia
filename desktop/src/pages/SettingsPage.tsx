@@ -78,7 +78,7 @@ export function SettingsPage({
           <h2>Storage location</h2>
           <p>
             Where your saved checks, original photos and thumbnails are kept. Choosing a new folder
-            moves them there; choosing a folder that already has Gavia history switches to it.
+            moves them there; choosing a folder that already has Gavia AI history switches to it.
           </p>
         </div>
         {settings ? (
@@ -130,8 +130,8 @@ export function SettingsPage({
         <div className="settings-label">
           <h2>Detection model</h2>
           <p>
-            The model Gavia checks your photos with: loons, or invasive lake plants. The Check page
-            offers the same choice.
+            The model Gavia AI checks your photos with: loons, or invasive lake plants. The Check
+            page offers the same choice.
           </p>
         </div>
         {settings ? (
@@ -147,8 +147,8 @@ export function SettingsPage({
         <div className="settings-label">
           <h2>Updates</h2>
           <p>
-            When Gavia starts, it asks GitHub for a newer release and downloads it in the
-            background. That is the only thing Gavia sends over the internet; your photos never
+            When Gavia AI starts, it asks GitHub for a newer release and downloads it in the
+            background. That is the only thing Gavia AI sends over the internet; your photos never
             leave this computer.
           </p>
         </div>
@@ -159,7 +159,7 @@ export function SettingsPage({
               checked={autoUpdate}
               onChange={(event) => onAutoUpdateChange(event.target.checked)}
             />
-            Check for updates when Gavia starts
+            Check for updates when Gavia AI starts
           </label>
         </div>
       </div>
